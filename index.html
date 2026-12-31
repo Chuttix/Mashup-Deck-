@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Mashup deck</title>
-<meta name="claude:search" content="A mashup studio in the browser styled as a 1970s tape deck. Load a song, pick the part you love, isolate the vocals or the instrumental with an on-device AI separator, drop it onto a different beat with tempo and key matched, slow it, shift pitch, add reverb, master it and export MP3 or WAV. Warm umber, clay, teal and mustard, a turning cassette and needle meters. Also: vocal remover, stem splitter, slowed and reverb maker, song mixer, remix tool, mini DAW.">
+<meta name="claude:search" content="A mashup studio in the browser styled as a 1970s tape deck. Load a song, pick the part you love, isolate the vocals or the instrumental with an on-device AI separator, make your own trap or lo-fi beat with a step sequencer, drop the part onto a different beat with tempo and key matched, slow it, shift pitch, add reverb, master it and export MP3 or WAV. Warm umber, clay, teal and mustard, a turning cassette and needle meters. Also: vocal remover, stem splitter, slowed and reverb maker, song mixer, remix tool, mini DAW.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2b2823">
 <link rel="stylesheet" href="css/style.css">
 </head><body>
 
 <header class="band"><div class="in"><div><h1>Mashup deck</h1>
-<p>Pick the part you love, pull out just the vocals or the music, and put it on another beat. Your files stay on this device.</p>
+<p>Pick the part you love, pull out just the vocals or the music, and put it on another beat, or one you make here. Your files stay on this device.</p>
 <p id="demo" hidden>Sample tracks are loaded, so you can press Play now.</p></div>
 <div class="dk"><svg class="stripes" width="3000" height="420" aria-hidden="true"><g fill="none" stroke-width="16.500"><path d="M8 0V190a180 180 0 0 0 180 180H3000" stroke="#a35d49"/><path d="M24 0V190a164 164 0 0 0 164 164H3000" stroke="#b98055"/><path d="M40 0V190a148 148 0 0 0 148 148H3000" stroke="#b5954f"/><path d="M56 0V190a132 132 0 0 0 132 132H3000" stroke="#617f76"/></g></svg><div class="deck"><div class="bay"><svg viewBox="0 0 400 252" role="img" aria-label="Cassette showing the loaded tracks"><rect x="1" y="1" width="398" height="250" rx="14" fill="#6b5d49"/><path d="M1 226h398v11a14 14 0 0 1-14 14H15a14 14 0 0 1-14-14z" fill="#5a4e3d"/>
 <rect x="22" y="18" width="356" height="172" rx="9" fill="#d8ccb1"/><path d="M22 84h356v18H22z" fill="#b56a54"/><path d="M22 102h356v18H22z" fill="#cf9063"/><path d="M22 120h356v18H22z" fill="#d1ad63"/><path d="M22 138h356v18H22z" fill="#6f958a"/>
@@ -33,6 +33,26 @@
 <div><span>Zoom</span><div class="grp"><button id="aOut" aria-label="Zoom out the song">−</button><button id="aIn" aria-label="Zoom in on the selection">+</button></div></div>
 <label class="chk"><input type="checkbox" id="aSnap">Snap to beats</label></div>
 <p class="note" id="aNote"></p>
+</div></section>
+
+<section class="band" id="K"><div class="in">
+<div class="top"><div><h2>Make a beat</h2><p class="nm" id="kInfo"></p></div>
+<div class="row"><button id="kPlay" class="key">Play this beat</button><button id="kUse">Use as the new beat</button><button id="kSave">Save beat</button></div></div>
+<div class="row" id="kSty" role="group" aria-label="Beat style"></div>
+<div class="ctl">
+<label><span>Tempo (BPM)</span><input type="number" id="kBpm" min="60" max="200" step="1"></label>
+<label><span>Key</span><select id="kKey"></select></label>
+<div><span>Fit your song</span><button id="kFit">Match song tempo and key</button></div>
+<div><span>Chord in each bar</span><div class="grp" id="kCh"><select id="kC0" aria-label="Chord in bar 1"></select><select id="kC1" aria-label="Chord in bar 2"></select><select id="kC2" aria-label="Chord in bar 3"></select><select id="kC3" aria-label="Chord in bar 4"></select></div></div>
+<label><span>Chord sound</span><select id="kCs"><option value="pad">Soft pad</option><option value="keys">Electric piano</option><option value="saw">Wide synth</option><option value="off">No chords</option></select></label>
+<label><span>Melody sound</span><select id="kMs"><option value="bell">Bell</option><option value="pluck">Pluck</option><option value="lead">Rage synth</option><option value="keys">Electric piano</option></select></label>
+<label><span>Song shape</span><select id="kLen"><option value="loop">4-bar loop</option><option value="short">Short, 24 bars</option><option value="full">Full, 48 bars</option></select></label></div>
+<div class="edit"><div class="top"><div class="grp" id="kTab" role="group" aria-label="What to edit"><button data-t="d">Drums</button><button data-t="bass">808 bass</button><button data-t="mel">Melody</button></div>
+<div class="grp" id="kBar" role="group" aria-label="Bar"><button data-b="0">Bar 1</button><button data-b="1">Bar 2</button><button data-b="2">Bar 3</button><button data-b="3">Bar 4</button></div></div>
+<div id="kGrid" role="group" aria-label="Steps. Arrow keys move, Space turns a step on or off."></div>
+<div class="row"><span id="kTL">Tap adds</span><div class="grp" id="kTool" role="group" aria-labelledby="kTL"></div><button id="kNew">New idea for this</button><button id="kCopy">Copy bar to all</button><button id="kClr">Clear bar</button></div></div>
+<div id="sMk"></div>
+<p class="note" id="kNote" role="status"></p>
 </div></section>
 
 <section class="band" id="B"><div class="in">
@@ -81,5 +101,6 @@
 
 <script src="js/dsp.js"></script>
 <script src="js/separator.js"></script>
+<script src="js/beat.js"></script>
 <script src="js/app.js"></script>
 </body></html>
